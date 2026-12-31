@@ -132,7 +132,7 @@
   <div class="topo">
     <div>
       <p class="cidade">São Paulo, SP</p>
-      <p class="data">Quinta, 31 de dezembro · a virada</p>
+      <p class="data" id="dataTopo">Quinta, 31 de dezembro · a virada</p>
     </div>
     <span class="selo">✨ Ano novo</span>
   </div>
@@ -148,10 +148,10 @@
     </div>
     <div class="corpo">
       <div class="linha">
-        <div class="temp">35°</div>
+        <div class="temp" id="tempAgora">35°</div>
         <div>
-          <p class="condicao">☀️ Sol forte agora</p>
-          <p class="detalhe">Sensação de forno · UV extremo<br>Máx 36° · Mín 23°</p>
+          <p class="condicao" id="condicaoAgora">☀️ Sol forte agora</p>
+          <p class="detalhe" id="detalheAgora">Sensação de forno · UV extremo<br>Máx 36° · Mín 23°</p>
         </div>
       </div>
       <p class="frase">A tarde ferve, a noite refresca e a meia-noite pede <b>guarda-chuva</b>.</p>
@@ -160,7 +160,7 @@
 
   <section class="widget horas">
     <p class="rotulo">Hora a hora · chance de chuva</p>
-    <div class="trilho">
+    <div class="trilho" id="trilhoHoras">
       <div class="hora agora"><span class="h">Agora</span><span class="i">☀️</span><span class="t">35°</span><span class="c">19%</span></div>
       <div class="hora"><span class="h">14h</span><span class="i">⛈️</span><span class="t">35°</span><span class="c">54%</span></div>
       <div class="hora"><span class="h">15h</span><span class="i">🌧️</span><span class="t">30°</span><span class="c">43%</span></div>
@@ -221,9 +221,61 @@
 
   <footer>
     <p class="ano">Feliz ano novo, São Paulo ✨</p>
-    <p>Dados reais, atualizados às 11h05 · amanhã a Mandy volta, de manhã e de tarde</p>
+    <p id="rodapeDados">Dados reais, atualizados às 11h05 · amanhã a Mandy volta, de manhã e de tarde</p>
   </footer>
 
 </main>
+
+<script>
+(function(){
+  var API='https://api.open-meteo.com/v1/forecast?latitude=-23.5505&longitude=-46.6333'
+    +'&current=temperature_2m,apparent_temperature,is_day,precipitation,weather_code,wind_gusts_10m'
+    +'&hourly=temperature_2m,precipitation_probability,weather_code,is_day'
+    +'&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max'
+    +'&timezone=America%2FSao_Paulo&forecast_days=4';
+  var COD={0:['Céu limpo','☀️','🌙'],1:['Quase limpo','🌤️','🌙'],2:['Parcialmente nublado','⛅','☁️'],
+    3:['Nublado','☁️','☁️'],45:['Neblina','🌫️','🌫️'],48:['Nevoeiro','🌫️','🌫️'],
+    51:['Garoa leve','🌦️','🌦️'],53:['Garoa','🌦️','🌦️'],55:['Garoa forte','🌧️','🌧️'],
+    61:['Chuva leve','🌦️','🌦️'],63:['Chuva','🌧️','🌧️'],65:['Chuva forte','🌧️','🌧️'],
+    80:['Pancadas leves','🌦️','🌦️'],81:['Pancadas','🌧️','🌧️'],82:['Pancadas fortes','⛈️','⛈️'],
+    95:['Tempestade','⛈️','⛈️'],96:['Tempestade com granizo','⛈️','⛈️'],99:['Tempestade com granizo','⛈️','⛈️']};
+  function info(c,dia){var a=COD[c]||['—','🌡️','🌡️'];return [a[0],dia===0?a[2]:a[1]]}
+  function r(v){return Math.round(v)}
+  function uvTexto(uv){return uv<3?'baixo':uv<6?'moderado':uv<8?'alto':uv<11?'muito alto':'extremo'}
+  fetch(API).then(function(res){if(!res.ok)throw new Error(res.status);return res.json()}).then(function(d){
+    var c=d.current,h=d.hourly,dd=d.daily;
+    var agora=info(c.weather_code,c.is_day);
+    document.getElementById('tempAgora').textContent=r(c.temperature_2m)+'°';
+    document.getElementById('condicaoAgora').textContent=agora[1]+' '+agora[0]+' agora';
+    document.getElementById('detalheAgora').innerHTML=
+      'Sensação de '+r(c.apparent_temperature)+'° · UV '+uvTexto(dd.uv_index_max[0])+
+      '<br>Máx '+r(dd.temperature_2m_max[0])+'° · Mín '+r(dd.temperature_2m_min[0])+'°';
+    var data=new Date(c.time);
+    var dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+    var meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    document.getElementById('dataTopo').textContent=
+      dias[data.getDay()]+', '+data.getDate()+' de '+meses[data.getMonth()]+' · atualizado às '+
+      c.time.slice(11,16).replace(':','h');
+    var i=h.time.findIndex(function(t){return t.slice(0,13)===c.time.slice(0,13)});
+    if(i<0)i=0;
+    var html='';
+    for(var j=i;j<Math.min(i+10,h.time.length);j++){
+      var inf=info(h.weather_code[j],h.is_day[j]);
+      var rotulo=j===i?'Agora':h.time[j].slice(11,13)+'h';
+      var classe=j===i?'hora agora':'hora';
+      html+='<div class="'+classe+'"><span class="h">'+rotulo+'</span><span class="i">'+inf[1]+
+        '</span><span class="t">'+r(h.temperature_2m[j])+'°</span><span class="c">'+
+        r(h.precipitation_probability[j])+'%</span></div>';
+    }
+    document.getElementById('trilhoHoras').innerHTML=html;
+    document.getElementById('rodapeDados').textContent=
+      'Dados reais do Open-Meteo, atualizados às '+c.time.slice(11,16).replace(':','h')+
+      ' · a página se atualiza sozinha';
+  }).catch(function(){
+    document.getElementById('rodapeDados').textContent=
+      'Sem conexão com a fonte agora · mostrando a última previsão guardada';
+  });
+})();
+</script>
 </body>
 </html>

@@ -178,26 +178,26 @@
     <section class="widget mini sol">
       <div class="icone">🌡️</div>
       <p class="rotulo">Tarde · 14h</p>
-      <p class="valor">35°</p>
-      <p class="nota">Temporais de verão, rajadas de vento</p>
+      <p class="valor" id="valorTarde">35°</p>
+      <p class="nota" id="notaTarde">Temporais de verão, rajadas de vento</p>
     </section>
     <section class="widget mini noite">
       <div class="icone">🌙</div>
       <p class="rotulo">Noite</p>
-      <p class="valor">24–25°</p>
-      <p class="nota">Pancadas a partir das 21h</p>
+      <p class="valor" id="valorNoite">24–25°</p>
+      <p class="nota" id="notaNoite">Pancadas a partir das 21h</p>
     </section>
     <section class="widget mini rosa">
       <div class="icone">🎆</div>
       <p class="rotulo">Meia-noite</p>
-      <p class="valor">24°</p>
-      <p class="nota">Pancada provável na hora dos fogos</p>
+      <p class="valor" id="valorMeiaNoite">24°</p>
+      <p class="nota" id="notaMeiaNoite">Pancada provável na hora dos fogos</p>
     </section>
     <section class="widget mini chuva">
       <div class="icone">💧</div>
       <p class="rotulo">Chuva hoje</p>
-      <p class="valor">70%</p>
-      <p class="nota">Cerca de 1 mm ao longo do dia</p>
+      <p class="valor" id="valorChuva">70%</p>
+      <p class="nota" id="notaChuva">Cerca de 1 mm ao longo do dia</p>
     </section>
   </div>
 
@@ -211,7 +211,7 @@
 
   <section class="widget semana">
     <p class="rotulo">O começo do ano</p>
-    <div style="margin-top:10px">
+    <div style="margin-top:10px" id="semana">
       <div class="dia"><span class="nome">Hoje</span><span class="icone">⛈️</span><span class="barra"><i style="left:38%;width:62%"></i></span><span class="temps">23° <b>36°</b></span></div>
       <div class="dia"><span class="nome">Sex 1</span><span class="icone">🌦️</span><span class="barra"><i style="left:30%;width:48%"></i></span><span class="temps">23° <b>33°</b></span></div>
       <div class="dia"><span class="nome">Sáb 2</span><span class="icone">⛅</span><span class="barra"><i style="left:18%;width:42%"></i></span><span class="temps">21° <b>31°</b></span></div>
@@ -271,6 +271,46 @@
     document.getElementById('rodapeDados').textContent=
       'Dados reais do Open-Meteo, atualizados às '+c.time.slice(11,16).replace(':','h')+
       ' · a página se atualiza sozinha';
+
+    // mini widgets e começo do ano, também ao vivo
+    function horaAlvo(hora){
+      for(var j=0;j<h.time.length;j++){ if(h.time[j].slice(11,13)===hora && h.time[j]>=c.time.slice(0,13)) return j; }
+      return -1;
+    }
+    var iTarde=horaAlvo('14'), iNoite=horaAlvo('21'), iMeia=horaAlvo('00');
+    if(iTarde>=0){
+      var infT=info(h.weather_code[iTarde],h.is_day[iTarde]);
+      document.getElementById('valorTarde').textContent=r(h.temperature_2m[iTarde])+'°';
+      document.getElementById('notaTarde').textContent=infT[0]+', '+r(h.precipitation_probability[iTarde])+'% de chuva';
+    }
+    if(iNoite>=0){
+      var infN=info(h.weather_code[iNoite],h.is_day[iNoite]);
+      document.getElementById('valorNoite').textContent=r(h.temperature_2m[iNoite])+'°';
+      document.getElementById('notaNoite').textContent=infN[0]+' às 21h, '+r(h.precipitation_probability[iNoite])+'% de chuva';
+    }
+    if(iMeia>=0){
+      var infM=info(h.weather_code[iMeia],h.is_day[iMeia]);
+      document.getElementById('valorMeiaNoite').textContent=r(h.temperature_2m[iMeia])+'°';
+      document.getElementById('notaMeiaNoite').textContent=infM[0]+' à meia-noite, '+r(h.precipitation_probability[iMeia])+'% de chuva';
+    }
+    document.getElementById('valorChuva').textContent=r(dd.precipitation_probability_max[0])+'%';
+    document.getElementById('notaChuva').textContent='Chance máxima de chuva hoje';
+    var mins=dd.temperature_2m_min,maxs=dd.temperature_2m_max;
+    var lo=Math.min.apply(null,mins),hi=Math.max.apply(null,maxs),faixa=Math.max(hi-lo,1);
+    var nomes=['Hoje'];
+    for(var k=1;k<dd.time.length;k++){
+      var dt=new Date(dd.time[k]+'T12:00:00');
+      nomes.push(dias[dt.getDay()].slice(0,3)+' '+dt.getDate());
+    }
+    var semanaHtml='';
+    for(var m=0;m<dd.time.length;m++){
+      var infD=info(dd.weather_code[m],1);
+      var left=((mins[m]-lo)/faixa*100).toFixed(0),larg=((maxs[m]-mins[m])/faixa*100).toFixed(0);
+      semanaHtml+='<div class="dia"><span class="nome">'+nomes[m]+'</span><span class="icone">'+infD[1]+
+        '</span><span class="barra"><i style="left:'+left+'%;width:'+larg+'%"></i></span>'+
+        '<span class="temps">'+r(mins[m])+'° <b>'+r(maxs[m])+'°</b></span></div>';
+    }
+    document.getElementById('semana').innerHTML=semanaHtml;
   }).catch(function(){
     document.getElementById('rodapeDados').textContent=
       'Sem conexão com a fonte agora · mostrando a última previsão guardada';

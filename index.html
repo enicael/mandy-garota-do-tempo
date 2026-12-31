@@ -1,75 +1,102 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Previsão do Tempo · São Paulo · Virada do Ano</title>
+<title>Mandy, a garota do tempo · São Paulo</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(rgba(11,16,38,.72),rgba(15,118,110,.55)),url('mandy-estudio.webp') center top/cover fixed no-repeat,#0b1026;color:#fff;min-height:100vh;padding:20px 16px 40px}
-  .wrap{max-width:880px;margin:0 auto}
-  header{text-align:center;margin:8px 0 20px}
-  h1{font-size:clamp(28px,6vw,44px);letter-spacing:.5px}
-  .sub{color:#bfdbfe;font-size:clamp(14px,3.5vw,18px);margin-top:6px}
-  .hero{border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.45)}
-  .hero img{display:block;width:100%;height:auto}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
-  .card{border-radius:20px;padding:18px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
-  .card .tag{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#bfdbfe}
-  .card .big{font-size:40px;font-weight:800;margin:6px 0 4px}
-  .card .line{color:#e0f2fe;font-size:15px;line-height:1.45}
-  .sol{border-color:#fbbf24}.chuva{border-color:#38bdf8}.noite{border-color:#818cf8}.virada{border-color:#f9a8d4;background:rgba(249,168,212,.12)}
-  .conselho{margin-top:18px;text-align:center;background:linear-gradient(90deg,#f59e0b,#ec4899);border-radius:20px;padding:18px;font-size:clamp(20px,5vw,28px);font-weight:800}
-  .tabela{margin-top:22px;background:rgba(10,18,44,.65);border:2px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;overflow-x:auto}
-  .tabela h2{font-size:20px;margin-bottom:12px}
-  table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
-  th{background:#1e40af;text-align:left;padding:10px;border-radius:8px}
-  td{padding:9px 10px;color:#dbeafe;border-bottom:1px solid rgba(255,255,255,.08)}
-  tr.destaque td{color:#fff;font-weight:700;background:rgba(249,168,212,.14)}
-  footer{margin-top:22px;text-align:center;color:#bfdbfe;font-size:14px;line-height:1.6}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;min-height:100vh;
+       background:linear-gradient(165deg,#070b1f 0%,#101c4a 45%,#0b3b5e 100%);overflow-x:hidden}
+  .estrelas{position:fixed;inset:0;pointer-events:none;opacity:.7;
+    background-image:radial-gradient(2px 2px at 12% 18%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9,transparent),
+    radial-gradient(2px 2px at 88% 38%,#fff7,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff8,transparent),
+    radial-gradient(2px 2px at 55% 22%,#fff6,transparent),radial-gradient(1.5px 1.5px at 5% 45%,#fff7,transparent)}
+  main{position:relative;max-width:480px;margin:0 auto;padding:28px 20px 40px}
+  header{text-align:center}
+  .selo{display:inline-block;letter-spacing:.35em;font-size:11px;text-transform:uppercase;color:#f5d67b;
+        border:1px solid #f5d67b66;border-radius:999px;padding:6px 14px 6px 18px}
+  h1{font-size:34px;font-weight:800;line-height:1.15;margin-top:14px}
+  h1 .ouro{background:linear-gradient(90deg,#f9e29c,#e8b84b,#f9e29c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .data{color:#c7d2fe;margin-top:8px;font-size:15px}
+  .palco{position:relative;margin-top:22px}
+  .palco img.mandy{width:100%;border-radius:28px;display:block;box-shadow:0 24px 60px #000a}
+  .agora{position:absolute;left:16px;right:16px;bottom:16px;background:#0a1030b8;backdrop-filter:blur(10px);
+         border:1px solid #ffffff2e;border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+  .agora .sol{font-size:40px}
+  .agora .temp{font-size:44px;font-weight:800;line-height:1}
+  .agora .txt{color:#e0e7ff;font-size:14px;line-height:1.45}
+  .frase{text-align:center;font-size:18px;line-height:1.55;margin:24px 6px 4px;color:#eef2ff}
+  .frase b{color:#f5d67b}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .card{background:#ffffff14;border:1px solid #ffffff26;border-radius:22px;padding:18px 16px;text-align:center}
+  .card .icone{font-size:38px}
+  .card .quando{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a5b4fc;margin-top:8px}
+  .card .graus{font-size:30px;font-weight:800;margin-top:4px}
+  .card .desc{font-size:14px;color:#e0e7ff;line-height:1.45;margin-top:6px}
+  .alerta{margin-top:14px;background:linear-gradient(90deg,#7c2d12,#b45309);border-radius:22px;
+          padding:18px;text-align:center;font-size:17px;line-height:1.5}
+  .alerta .grande{font-size:22px;font-weight:800;display:block}
+  footer{text-align:center;color:#93a5d8;font-size:13px;margin-top:26px;line-height:1.6}
+  footer .ano{color:#f5d67b;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="estrelas"></div>
+<main>
   <header>
-    <h1>Previsão do Tempo · São Paulo</h1>
-    <div class="sub">Quinta, 31 de dezembro de 2026 · virada do ano · atualizado às 11h05</div>
+    <span class="selo">Mandy apresenta</span>
+    <h1>A garota do tempo<br><span class="ouro">São Paulo</span></h1>
+    <p class="data">Quinta, 31 de dezembro de 2026 · a noite da virada</p>
   </header>
 
-  <div class="hero"><img src="mandy-estudio.webp" alt="Mandy apresentando a previsão do tempo no estúdio"></div>
+  <section class="palco">
+    <img class="mandy" src="mandy-reveillon.webp" alt="Mandy de vestido branco de cetim, pronta para a virada">
+    <div class="agora">
+      <div class="sol">☀️</div>
+      <div class="temp">35°</div>
+      <div class="txt"><b>Agora, sol forte</b><br>UV extremo, sensação de forno.<br>Água na mão, sombra por perto.</div>
+    </div>
+  </section>
 
-  <div class="grid">
-    <div class="card sol"><div class="tag">Agora</div><div class="big">35°C</div><div class="line">Sol forte, UV extremo<br>Umidade 33% · vento NE 10 km/h</div></div>
-    <div class="card chuva"><div class="tag">Tarde · 14h</div><div class="big">Temporais</div><div class="line">54% de chuva às 14h<br>Rajadas de até 44 km/h</div></div>
-    <div class="card noite"><div class="tag">Noite</div><div class="big">24-25°C</div><div class="line">Pancadas a partir das 21h<br>22h e 23h com chuva</div></div>
-    <div class="card virada"><div class="tag">Meia-noite · a virada</div><div class="big">24°C</div><div class="line">Pancadas prováveis, 33% de chuva<br>Umidade 88% · rajadas de 32 km/h</div></div>
-  </div>
+  <p class="frase">A tarde ferve, a noite refresca<br>e a meia-noite pede <b>guarda-chuva</b>.</p>
 
-  <div class="conselho">Leva o guarda-chuva</div>
+  <section class="cards">
+    <div class="card">
+      <div class="icone">⛈️</div>
+      <div class="quando">Tarde · 14h</div>
+      <div class="graus">35°</div>
+      <p class="desc">Temporais de verão, 54% de chuva e rajadas de vento.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🌙</div>
+      <div class="quando">Noite</div>
+      <div class="graus">24–25°</div>
+      <p class="desc">Pancadas a partir das 21h, céu carregado.</p>
+    </div>
+    <div class="card">
+      <div class="icone">🎆</div>
+      <div class="quando">Meia-noite</div>
+      <div class="graus">24°</div>
+      <p class="desc">Pancadas prováveis bem na hora dos fogos.</p>
+    </div>
+    <div class="card">
+      <div class="icone">☂️</div>
+      <div class="quando">O conselho</div>
+      <div class="graus">Leva</div>
+      <p class="desc">Guarda-chuva na bolsa e o branco protegido.</p>
+    </div>
+  </section>
 
-  <div class="tabela">
-    <h2>Hora a hora</h2>
-    <table>
-      <tr><th>Hora</th><th>Condição</th><th>Temp.</th><th>Chuva</th><th>Umidade</th><th>Vento / rajadas</th></tr>
-      <tr><td>11h</td><td>Parc. nublado</td><td>35°C</td><td>2%</td><td>34%</td><td>WNW 9 km/h</td></tr>
-      <tr><td>13h</td><td>Parc. nublado</td><td>36°C</td><td>19%</td><td>33%</td><td>S 9 km/h</td></tr>
-      <tr><td>14h</td><td>Temporais</td><td>35°C</td><td>54%</td><td>34%</td><td>SSE 14 / 29 km/h</td></tr>
-      <tr><td>15h</td><td>Temporais</td><td>30°C</td><td>43%</td><td>49%</td><td>SSE 19 / 38 km/h</td></tr>
-      <tr><td>16h</td><td>Parc. nublado</td><td>32°C</td><td>15%</td><td>47%</td><td>SSE 22 / 44 km/h</td></tr>
-      <tr><td>18h</td><td>Parc. nublado</td><td>28°C</td><td>5%</td><td>65%</td><td>SSE 21 / 41 km/h</td></tr>
-      <tr><td>20h</td><td>Nublado</td><td>25°C</td><td>18%</td><td>81%</td><td>SSE 20 / 39 km/h</td></tr>
-      <tr><td>21h</td><td>Pancadas</td><td>25°C</td><td>31%</td><td>83%</td><td>SSE 20 / 39 km/h</td></tr>
-      <tr><td>22h</td><td>Chuva</td><td>24°C</td><td>44%</td><td>86%</td><td>SSE 19 / 37 km/h</td></tr>
-      <tr><td>23h</td><td>Chuva</td><td>24°C</td><td>43%</td><td>87%</td><td>SSE 18 / 36 km/h</td></tr>
-      <tr class="destaque"><td>00h</td><td>Pancadas</td><td>24°C</td><td>33%</td><td>88%</td><td>SSE 16 / 32 km/h</td></tr>
-    </table>
+  <div class="alerta">
+    <span class="grande">☂️ Leva o guarda-chuva</span>
+    A virada vem com pancada. Quem leva, brinda seco.
   </div>
 
   <footer>
-    Máxima 36°C · mínima 23°C · pôr do sol às 18h56<br>
-    Rua ou mercado: resolver de manhã e voltar antes das 13h. Área externa: prender o que estiver solto antes da tarde.<br>
-    Feliz ano novo, pessoal.
+    <span class="ano">Feliz ano novo, São Paulo ✨</span><br>
+    Previsão detalhada com dados reais · atualizado às 11h05
   </footer>
-</div>
+</main>
 </body>
 </html>

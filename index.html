@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previsão do Tempo · São Paulo · Virada do Ano</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(rgba(11,16,38,.72),rgba(15,118,110,.55)),url('mandy-estudio.webp') center top/cover fixed no-repeat,#0b1026;color:#fff;min-height:100vh;padding:20px 16px 40px}
+  .wrap{max-width:880px;margin:0 auto}
+  header{text-align:center;margin:8px 0 20px}
+  h1{font-size:clamp(28px,6vw,44px);letter-spacing:.5px}
+  .sub{color:#bfdbfe;font-size:clamp(14px,3.5vw,18px);margin-top:6px}
+  .hero{border-radius:24px;overflow:hidden;border:2px solid rgba(255,255,255,.18);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .hero img{display:block;width:100%;height:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+  .card{border-radius:20px;padding:18px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
+  .card .tag{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#bfdbfe}
+  .card .big{font-size:40px;font-weight:800;margin:6px 0 4px}
+  .card .line{color:#e0f2fe;font-size:15px;line-height:1.45}
+  .sol{border-color:#fbbf24}.chuva{border-color:#38bdf8}.noite{border-color:#818cf8}.virada{border-color:#f9a8d4;background:rgba(249,168,212,.12)}
+  .conselho{margin-top:18px;text-align:center;background:linear-gradient(90deg,#f59e0b,#ec4899);border-radius:20px;padding:18px;font-size:clamp(20px,5vw,28px);font-weight:800}
+  .tabela{margin-top:22px;background:rgba(10,18,44,.65);border:2px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;overflow-x:auto}
+  .tabela h2{font-size:20px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+  th{background:#1e40af;text-align:left;padding:10px;border-radius:8px}
+  td{padding:9px 10px;color:#dbeafe;border-bottom:1px solid rgba(255,255,255,.08)}
+  tr.destaque td{color:#fff;font-weight:700;background:rgba(249,168,212,.14)}
+  footer{margin-top:22px;text-align:center;color:#bfdbfe;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Previsão do Tempo · São Paulo</h1>
+    <div class="sub">Quinta, 31 de dezembro de 2026 · virada do ano · atualizado às 11h05</div>
+  </header>
+
+  <div class="hero"><img src="mandy-estudio.webp" alt="Mandy apresentando a previsão do tempo no estúdio"></div>
+
+  <div class="grid">
+    <div class="card sol"><div class="tag">Agora</div><div class="big">35°C</div><div class="line">Sol forte, UV extremo<br>Umidade 33% · vento NE 10 km/h</div></div>
+    <div class="card chuva"><div class="tag">Tarde · 14h</div><div class="big">Temporais</div><div class="line">54% de chuva às 14h<br>Rajadas de até 44 km/h</div></div>
+    <div class="card noite"><div class="tag">Noite</div><div class="big">24-25°C</div><div class="line">Pancadas a partir das 21h<br>22h e 23h com chuva</div></div>
+    <div class="card virada"><div class="tag">Meia-noite · a virada</div><div class="big">24°C</div><div class="line">Pancadas prováveis, 33% de chuva<br>Umidade 88% · rajadas de 32 km/h</div></div>
+  </div>
+
+  <div class="conselho">Leva o guarda-chuva</div>
+
+  <div class="tabela">
+    <h2>Hora a hora</h2>
+    <table>
+      <tr><th>Hora</th><th>Condição</th><th>Temp.</th><th>Chuva</th><th>Umidade</th><th>Vento / rajadas</th></tr>
+      <tr><td>11h</td><td>Parc. nublado</td><td>35°C</td><td>2%</td><td>34%</td><td>WNW 9 km/h</td></tr>
+      <tr><td>13h</td><td>Parc. nublado</td><td>36°C</td><td>19%</td><td>33%</td><td>S 9 km/h</td></tr>
+      <tr><td>14h</td><td>Temporais</td><td>35°C</td><td>54%</td><td>34%</td><td>SSE 14 / 29 km/h</td></tr>
+      <tr><td>15h</td><td>Temporais</td><td>30°C</td><td>43%</td><td>49%</td><td>SSE 19 / 38 km/h</td></tr>
+      <tr><td>16h</td><td>Parc. nublado</td><td>32°C</td><td>15%</td><td>47%</td><td>SSE 22 / 44 km/h</td></tr>
+      <tr><td>18h</td><td>Parc. nublado</td><td>28°C</td><td>5%</td><td>65%</td><td>SSE 21 / 41 km/h</td></tr>
+      <tr><td>20h</td><td>Nublado</td><td>25°C</td><td>18%</td><td>81%</td><td>SSE 20 / 39 km/h</td></tr>
+      <tr><td>21h</td><td>Pancadas</td><td>25°C</td><td>31%</td><td>83%</td><td>SSE 20 / 39 km/h</td></tr>
+      <tr><td>22h</td><td>Chuva</td><td>24°C</td><td>44%</td><td>86%</td><td>SSE 19 / 37 km/h</td></tr>
+      <tr><td>23h</td><td>Chuva</td><td>24°C</td><td>43%</td><td>87%</td><td>SSE 18 / 36 km/h</td></tr>
+      <tr class="destaque"><td>00h</td><td>Pancadas</td><td>24°C</td><td>33%</td><td>88%</td><td>SSE 16 / 32 km/h</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    Máxima 36°C · mínima 23°C · pôr do sol às 18h56<br>
+    Rua ou mercado: resolver de manhã e voltar antes das 13h. Área externa: prender o que estiver solto antes da tarde.<br>
+    Feliz ano novo, pessoal.
+  </footer>
+</div>
+</body>
+</html>

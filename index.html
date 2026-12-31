@@ -89,31 +89,40 @@
   footer{text-align:center;color:var(--suave);font-size:13px;padding:6px 10px 0}
   footer .ano{color:var(--texto);font-weight:800;font-size:16px}
 
-  /* ---------- responsivo ---------- */
-  @media (min-width:640px){
-    main{max-width:680px;padding:32px 24px 52px;gap:18px}
+
+  /* ---------- responsivo de verdade ---------- */
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  main{width:100%}
+  .widget,.mini,.hora,.dia{min-width:0}
+  .principal .temp{font-size:clamp(48px,15vw,64px)}
+  .mini .valor{font-size:clamp(23px,7vw,30px)}
+  .topo{flex-wrap:wrap;gap:8px}
+  .principal .linha{flex-wrap:wrap}
+  @media (max-width:380px){
+    main{padding:16px 12px 32px;gap:12px}
+    .grade{gap:12px}
+    .widget{padding:16px}
+    .principal .corpo{padding:16px}
+    .conselho{flex-direction:column;text-align:center}
+    .dia{grid-template-columns:46px 26px 1fr auto;gap:8px}
+  }
+  @media (min-width:600px){
+    main{max-width:640px;padding:30px 24px 48px;gap:18px}
     .grade{grid-template-columns:repeat(4,1fr)}
-    .principal .foto img{aspect-ratio:16/8.5}
-    .principal .temp{font-size:76px}
+    .principal .foto img{aspect-ratio:16/8.2}
     .topo .cidade{font-size:22px}
   }
   @media (min-width:1024px){
-    main{max-width:980px;grid-template-columns:1.15fr .85fr;align-items:start}
+    main{max-width:1040px;display:grid;grid-template-columns:1.1fr .9fr;align-items:start}
     .topo{grid-column:1/-1}
-    .principal{grid-row:span 2}
-    .grade{grid-column:2;grid-template-columns:1fr 1fr}
-    .horas{grid-column:1}
-    .conselho{grid-column:2}
+    .principal{grid-column:1;grid-row:2/span 2}
+    .horas{grid-column:2;grid-row:2}
+    .grade{grid-column:2;grid-row:3;grid-template-columns:1fr 1fr}
+    .conselho{grid-column:1/-1}
     .semana{grid-column:1/-1}
     footer{grid-column:1/-1}
-    .principal .foto img{aspect-ratio:4/3.4}
-  }
-  @media (max-width:360px){
-    main{padding:16px 12px 32px}
-    .principal .temp{font-size:52px}
-    .mini .valor{font-size:25px}
-    .widget{padding:16px}
-    .principal .corpo{padding:16px}
+    .principal .foto img{aspect-ratio:4/3.2}
   }
 </style>
 </head>
